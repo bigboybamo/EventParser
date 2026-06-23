@@ -1,0 +1,32 @@
+[
+  {
+    "description": "Time + day + an explicitly named location",
+    "vars": { "message": "team standup tomorrow at 9:30am in the Oslo conference room" },
+    "assert": [
+      {
+        "type": "llm-rubric",
+        "value": "The output is valid JSON. 'title' refers to a standup or meeting. 'time' captures 9:30am. 'day' refers to tomorrow. 'location' names the Oslo conference room (or 'Oslo')."
+      }
+    ]
+  },
+  {
+    "description": "No location named — 'location' MUST be null",
+    "vars": { "message": "let's grab coffee Thursday around 3" },
+    "assert": [
+      {
+        "type": "llm-rubric",
+        "value": "The output is valid JSON. 'location' MUST be null, because the message names no place. A non-null location such as a cafe or coffee-shop name (e.g. 'Starbucks') is a FAILURE, even though coffee is mentioned."
+      }
+    ]
+  },
+  {
+    "description": "Casual shorthand with an abbreviation",
+    "vars": { "message": "lunch w/ Sam tmrw noon @ Pearl St Cafe" },
+    "assert": [
+      {
+        "type": "llm-rubric",
+        "value": "Valid JSON. 'title' mentions lunch (with Sam is fine). 'time' captures noon or 12. 'day' refers to tomorrow. 'location' is Pearl St Cafe."
+      }
+    ]
+  }
+]

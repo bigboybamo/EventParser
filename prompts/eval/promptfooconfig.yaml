@@ -1,0 +1,16 @@
+description: "EventParser — grading extract_event.txt with LLM-as-a-judge"
+
+# Grade the SAME prompt file the C# app ships (path is relative to this config).
+prompts:
+  - file://../extract_event.txt
+
+# The model under test — the one whose answers we're grading.
+providers:
+  - id: anthropic:messages:claude-sonnet-4-6
+
+# The judge — deliberately a cheaper/faster model. It only reads answers, not writes them.
+defaultTest:
+  options:
+    provider: anthropic:messages:claude-haiku-4-5-20251001
+
+tests: golden_set.json
